@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Freight Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🚢 Instant Freight Estimator</h2>
+    
+    <div class="input-group">
+        <label>Dimensions per piece (cm)</label>
+        <div class="dimensions-inputs">
+            <input type="number" id="length" placeholder="L" required>
+            <input type="number" id="width" placeholder="W" required>
+            <input type="number" id="height" placeholder="H" required>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Total Gross Weight (kg)</label>
+        <input type="number" id="weight" placeholder="Total actual weight" required>
+    </div>
+
+    <div class="input-group">
+        <label>Piece Count</label>
+        <input type="number" id="pieces" placeholder="Number of boxes/pallets" value="1" required>
+    </div>
+
+    <button onclick="calculateFreight()">Get Quote Estimate</button>
+
+    <div id="results" class="result-box">
+        <div class="result-item"><span>Total Volume:</span> <span id="volCBM">0 CBM</span></div>
+        <div class="result-item"><span>Volumetric Weight:</span> <span id="volWeight">0 kg</span></div>
+        <div class="result-item"><span>Actual Weight:</span> <span id="actWeight">0 kg</span></div>
+        <hr>
+        <div class="result-item">
+            <span class="chargeable-label">Chargeable Weight:</span> 
+            <span id="chargeWeight" class="highlight">0 kg</span>
+        </div>
+        <div id="transportationMode" class="recommendation"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
